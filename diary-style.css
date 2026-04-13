@@ -1,0 +1,564 @@
+/* CSS变量定义 */
+:root {
+    --cream-yellow: #FFF9E6;
+    --light-pink: #FFE4E1;
+    --mint-green: #E0F4F4;
+    --dark-gray: #5A4A42;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --border-radius: 30px;
+    --transition: all 0.3s ease;
+}
+
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fredoka', 'Quicksand', sans-serif;
+    background-color: var(--cream-yellow);
+    color: var(--dark-gray);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 背景装饰 */
+.background-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cloud {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+}
+
+.cloud-1 {
+    top: 10%;
+    left: 10%;
+    width: 100px;
+    height: 60px;
+    animation: float 20s infinite ease-in-out;
+}
+
+.cloud-2 {
+    top: 30%;
+    right: 15%;
+    width: 80px;
+    height: 50px;
+    animation: float 25s infinite ease-in-out reverse;
+}
+
+.star {
+    position: absolute;
+    color: #FFD700;
+    font-size: 20px;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+.star-1 {
+    top: 20%;
+    right: 20%;
+    animation-delay: 0s;
+}
+
+.star-2 {
+    top: 60%;
+    left: 15%;
+    animation-delay: 1s;
+}
+
+.star-3 {
+    bottom: 20%;
+    right: 30%;
+    animation-delay: 2s;
+}
+
+.circle {
+    position: absolute;
+    border: 2px dashed var(--light-pink);
+    border-radius: 50%;
+}
+
+.circle-1 {
+    top: 40%;
+    left: 20%;
+    width: 150px;
+    height: 150px;
+    animation: rotate 30s infinite linear;
+}
+
+.circle-2 {
+    bottom: 30%;
+    right: 10%;
+    width: 100px;
+    height: 100px;
+    animation: rotate 25s infinite linear reverse;
+}
+
+/* 容器 */
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 动物选择模态框 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 30px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s ease-out;
+    text-align: center;
+}
+
+.modal-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--dark-gray);
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+    color: var(--dark-gray);
+    opacity: 0.8;
+}
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.animal-item {
+    background-color: var(--cream-yellow);
+    border: 2px solid var(--light-pink);
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 2.5rem;
+}
+
+.animal-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.animal-item.selected {
+    background-color: var(--mint-green);
+    border-color: var(--mint-green);
+    box-shadow: 0 0 0 4px rgba(224, 244, 244, 0.5);
+}
+
+.confirm-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, var(--light-pink), var(--mint-green));
+    color: var(--dark-gray);
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    min-width: 150px;
+}
+
+.confirm-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-btn:disabled {
+    background-color: #E2E8F0;
+    color: #A0AEC0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 选中的动物展示 */
+.selected-animals {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.animal-display {
+    font-size: 3rem;
+    padding: 10px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.animal-display:hover {
+    transform: scale(1.1);
+}
+
+/* 动画定义 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 标题 */
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark-gray);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--dark-gray);
+    opacity: 0.8;
+    margin-bottom: 40px;
+}
+
+/* 今日纪念区域 */
+.today-section {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+    animation: slideIn 0.5s ease-out;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--dark-gray);
+    text-align: center;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#diaryInput {
+    width: 100%;
+    min-height: 150px;
+    padding: 20px;
+    border: 2px solid var(--light-pink);
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    transition: var(--transition);
+    background-color: rgba(255, 249, 230, 0.5);
+}
+
+#diaryInput:focus {
+    outline: none;
+    border-color: var(--mint-green);
+    box-shadow: 0 0 0 4px rgba(224, 244, 244, 0.3);
+    transform: translateY(-2px);
+}
+
+.save-btn {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, var(--light-pink), var(--mint-green));
+    color: var(--dark-gray);
+    border: none;
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    align-self: center;
+    min-width: 200px;
+}
+
+.save-btn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.save-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.95);
+}
+
+.save-btn:disabled {
+    background-color: #E2E8F0;
+    color: #A0AEC0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.success-message {
+    text-align: center;
+    margin-top: 15px;
+    padding: 15px;
+    background-color: var(--mint-green);
+    border-radius: 20px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: var(--transition);
+}
+
+.success-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 回忆相册区域 */
+.memory-section {
+    animation: slideIn 0.7s ease-out;
+}
+
+.diary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.diary-card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    border: 2px dashed var(--light-pink);
+    transition: var(--transition);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.diary-card:nth-child(3n+1) {
+    background-color: rgba(255, 249, 230, 0.8);
+}
+
+.diary-card:nth-child(3n+2) {
+    background-color: rgba(255, 228, 225, 0.8);
+}
+
+.diary-card:nth-child(3n+3) {
+    background-color: rgba(224, 244, 244, 0.8);
+}
+
+.diary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.diary-date {
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+    opacity: 0.7;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.diary-content {
+    font-size: 1rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* 星光特效 */
+.star-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.star-particle {
+    position: absolute;
+    color: #FFD700;
+    font-size: 16px;
+    animation: starFall 2s ease-out forwards;
+}
+
+/* 动画定义 */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes starFall {
+    0% {
+        opacity: 1;
+        transform: translateY(-50px) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(50px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(150px) scale(0.5);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 15px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .today-section {
+        padding: 20px;
+    }
+
+    #diaryInput {
+        padding: 15px;
+        min-height: 120px;
+    }
+
+    .save-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+
+    .diary-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .today-section {
+        padding: 15px;
+    }
+
+    #diaryInput {
+        padding: 12px;
+        min-height: 100px;
+    }
+
+    .save-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .diary-card {
+        padding: 15px;
+    }
+}

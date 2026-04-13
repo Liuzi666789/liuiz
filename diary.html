@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日一记 · 可爱心情日记簿</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="diary-style.css">
+</head>
+<body>
+    <!-- 页面背景装饰 -->
+    <div class="background-decoration">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="star star-1"></div>
+        <div class="star star-2"></div>
+        <div class="star star-3"></div>
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <!-- 动物选择模态框 -->
+    <div id="animalSelectionModal" class="modal">
+        <div class="modal-content">
+            <h3>选择你的小伙伴</h3>
+            <p>请选择三个可爱的小伙伴陪伴你的日记之旅</p>
+            <div id="animalGrid" class="animal-grid"></div>
+            <button id="confirmSelection" class="confirm-btn">确定选择</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 选中的动物展示 -->
+        <div id="selectedAnimals" class="selected-animals"></div>
+
+        <!-- 标题 -->
+        <h1>每日一记</h1>
+        <p class="subtitle">可爱心情日记簿</p>
+
+        <!-- 今日纪念 -->
+        <section class="today-section">
+            <h2>今日纪念</h2>
+            <div class="input-container">
+                <textarea id="diaryInput" placeholder="今天发生了什么开心的事呢？"></textarea>
+                <button id="saveButton" class="save-btn">珍藏今日</button>
+            </div>
+            <div id="successMessage" class="success-message"></div>
+        </section>
+
+        <!-- 回忆相册 -->
+        <section class="memory-section">
+            <h2>回忆相册</h2>
+            <div id="diaryList" class="diary-list"></div>
+        </section>
+    </div>
+
+    <!-- 星光特效容器 -->
+    <div id="starEffect" class="star-effect"></div>
+
+    <script src="diary-script.js"></script>
+</body>
+</html>
